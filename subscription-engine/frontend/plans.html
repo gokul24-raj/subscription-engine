@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Plans - NikitoHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-play-circle"></i>
+        NikitoHub
+      </a>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="content.html">Content</a>
+        <a href="plans.html" class="active">Plans</a>
+      </div>
+      <div class="nav-auth">
+        <div class="user-menu">
+          <div class="user-menu-trigger">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <span id="user-name">User</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="user-menu-dropdown">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div style="padding-top: 100px; min-height: 100vh; background: var(--background-dark);">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header text-center">
+        <h1>Choose Your Plan</h1>
+        <p>Unlock more content and features with our premium plans</p>
+      </div>
+
+      <!-- Current Plan Banner -->
+      <div class="card mb-3" id="current-plan-card" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3>Current Plan: <span id="current-plan-name">-</span></h3>
+            <p class="mb-0" id="current-plan-desc">-</p>
+          </div>
+          <button class="btn btn-primary" id="manage-plan-btn">Manage Subscription</button>
+        </div>
+      </div>
+
+      <!-- Alert Container -->
+      <div id="alert-container"></div>
+
+      <!-- Pricing Grid -->
+      <div class="pricing-grid" id="pricing-grid">
+        <!-- Plans will be loaded dynamically -->
+      </div>
+
+      <!-- Features Comparison -->
+      <div class="card mt-3">
+        <h3 class="mb-2">Plan Comparison</h3>
+        <div class="table-container" style="background: transparent;">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Free</th>
+                <th>Basic</th>
+                <th>Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Content Access</td>
+                <td>Limited</td>
+                <td>Full Library</td>
+                <td>Full Library + Exclusive</td>
+              </tr>
+              <tr>
+                <td>Articles</td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-check text-success"></i></td>
+                <td><i class="fas fa-check text-success"></i></td>
+              </tr>
+              <tr>
+                <td>Videos</td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-check text-success"></i></td>
+                <td><i class="fas fa-check text-success"></i></td>
+              </tr>
+              <tr>
+                <td>Downloads</td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-check text-success"></i></td>
+              </tr>
+              <tr>
+                <td>4K Streaming</td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-check text-success"></i></td>
+              </tr>
+              <tr>
+                <td>Priority Support</td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-times text-muted"></i></td>
+                <td><i class="fas fa-check text-success"></i></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subscribe Modal -->
+  <div class="modal-overlay" id="subscribe-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Subscribe to <span id="subscribe-plan-name">-</span></h3>
+        <button class="modal-close" onclick="closeSubscribeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center mb-2">
+          <div class="pricing-price" id="subscribe-price">$0<span>/month</span></div>
+        </div>
+        <div id="subscribe-features"></div>
+        <div class="alert alert-info mt-2">
+          <i class="fas fa-info-circle"></i>
+          <span id="subscribe-message">Click subscribe to continue</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeSubscribeModal()">Cancel</button>
+        <button class="btn btn-primary" id="confirm-subscribe-btn" onclick="confirmSubscription()">
+          <i class="fas fa-check"></i> Subscribe Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/subscription.js"></script>
+</body>
+</html>
+

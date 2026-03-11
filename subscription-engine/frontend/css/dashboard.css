@@ -1,0 +1,469 @@
+/**
+ * Dashboard Stylesheet
+ * User Dashboard Specific Styles
+ */
+
+/* Dashboard Layout */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-welcome {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dashboard-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #ff6b6b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.dashboard-welcome h2 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.dashboard-welcome p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* Subscription Banner */
+.subscription-banner {
+  background: linear-gradient(135deg, var(--background-card) 0%, #252525 100%);
+  border-radius: var(--border-radius-lg);
+  padding: 30px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-color);
+}
+
+.subscription-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.subscription-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.subscription-icon.free {
+  background: rgba(70, 211, 105, 0.2);
+  color: var(--success-color);
+}
+
+.subscription-icon.basic {
+  background: rgba(0, 128, 255, 0.2);
+  color: var(--info-color);
+}
+
+.subscription-icon.premium {
+  background: rgba(229, 9, 20, 0.2);
+  color: var(--primary-color);
+}
+
+.subscription-details h3 {
+  font-size: 1.25rem;
+  margin-bottom: 5px;
+}
+
+.subscription-details p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.subscription-expiry {
+  text-align: right;
+}
+
+.subscription-expiry .days {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subscription-expiry .label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.subscription-expiry.warning .days {
+  color: var(--warning-color);
+}
+
+/* Content Tabs */
+.content-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.content-tab {
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.content-tab:hover {
+  color: var(--text-primary);
+}
+
+.content-tab.active {
+  color: var(--primary-color);
+}
+
+.content-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary-color);
+}
+
+.content-tab .count {
+  background: var(--background-card);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  margin-left: 8px;
+}
+
+/* Quick Access Grid */
+.quick-access {
+  margin-bottom: 30px;
+}
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.quick-access-item {
+  background: var(--background-card);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.quick-access-item:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-3px);
+}
+
+.quick-access-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: var(--text-muted);
+}
+
+.quick-access-item:hover .quick-access-icon {
+  color: var(--primary-color);
+}
+
+.quick-access-title {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.quick-access-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* Recent Activity */
+.activity-list {
+  margin-top: 20px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.activity-icon.view {
+  background: rgba(0, 128, 255, 0.2);
+  color: var(--info-color);
+}
+
+.activity-icon.access {
+  background: rgba(70, 211, 105, 0.2);
+  color: var(--success-color);
+}
+
+.activity-icon.denied {
+  background: rgba(229, 9, 20, 0.2);
+  color: var(--error-color);
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-title {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.activity-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Access Denied Message */
+.access-denied {
+  text-align: center;
+  padding: 40px;
+  background: var(--background-card);
+  border-radius: var(--border-radius-lg);
+  margin-top: 20px;
+}
+
+.access-denied-icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.access-denied h3 {
+  margin-bottom: 10px;
+}
+
+.access-denied p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Profile Settings */
+.profile-section {
+  background: var(--background-card);
+  border-radius: var(--border-radius-lg);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.profile-section-title {
+  font-size: 1.25rem;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.profile-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.profile-avatar-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #ff6b6b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.profile-info h3 {
+  margin-bottom: 5px;
+}
+
+.profile-info p {
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* Subscription History */
+.subscription-history {
+  margin-top: 30px;
+}
+
+.subscription-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: var(--background-card);
+  border-radius: var(--border-radius);
+  margin-bottom: 15px;
+}
+
+.subscription-history-info h4 {
+  margin-bottom: 5px;
+}
+
+.subscription-history-info p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.subscription-history-price {
+  text-align: right;
+}
+
+.subscription-history-price .price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subscription-history-price .status {
+  font-size: 0.875rem;
+}
+
+/* Content Viewer */
+.content-viewer {
+  background: var(--background-card);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.content-viewer-header {
+  padding: 25px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.content-viewer-meta {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.content-viewer-body {
+  padding: 30px;
+}
+
+.content-viewer-body img {
+  max-width: 100%;
+  border-radius: var(--border-radius);
+}
+
+.content-viewer-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Search Bar */
+.search-bar {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 15px 20px;
+  padding-left: 50px;
+  background: var(--background-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.search-bar i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+/* Filter Pills */
+.filter-pills {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 8px 16px;
+  background: var(--background-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+

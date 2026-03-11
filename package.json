@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "subscription-engine-backend": "file:subscription-engine/backend"
+  }
+}

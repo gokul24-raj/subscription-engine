@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - NikitoHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-play-circle"></i>
+        NikitoHub
+      </a>
+      <div class="nav-links">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="content.html">Content</a>
+        <a href="plans.html">Plans</a>
+      </div>
+      <div class="nav-auth">
+        <div class="user-menu">
+          <div class="user-menu-trigger">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <span id="user-name">User</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="user-menu-dropdown">
+            <a href="#" id="profile-link"><i class="fas fa-user"></i> Profile</a>
+            <a href="plans.html"><i class="fas fa-crown"></i> Upgrade Plan</a>
+            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-menu">
+        <div class="sidebar-item">
+          <a href="dashboard.html" class="sidebar-link active">
+            <i class="fas fa-home"></i>
+            Dashboard
+          </a>
+        </div>
+        <div class="sidebar-item">
+          <a href="content.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            Content Library
+          </a>
+        </div>
+        <div class="sidebar-item">
+          <a href="plans.html" class="sidebar-link">
+            <i class="fas fa-crown"></i>
+            My Plan
+          </a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link" id="sidebar-profile">
+            <i class="fas fa-user"></i>
+            Profile Settings
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Quick Actions</div>
+        <div class="sidebar-item">
+          <a href="plans.html" class="sidebar-link">
+            <i class="fas fa-arrow-up"></i>
+            Upgrade Plan
+          </a>
+        </div>
+        <div class="sidebar-item">
+          <a href="content.html" class="sidebar-link">
+            <i class="fas fa-search"></i>
+            Browse Content
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <div class="dashboard-welcome">
+          <div class="dashboard-avatar" id="dashboard-avatar">U</div>
+          <div>
+            <h2>Welcome back, <span id="welcome-name">User</span>!</h2>
+            <p>Here's what's happening with your account</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subscription Banner -->
+      <div class="subscription-banner" id="subscription-banner">
+        <div class="subscription-info">
+          <div class="subscription-icon" id="plan-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <div class="subscription-details">
+            <h3 id="current-plan">Free Plan</h3>
+            <p id="plan-description">Limited access to content</p>
+          </div>
+        </div>
+        <div class="subscription-expiry" id="subscription-expiry">
+          <div class="days" id="days-remaining">∞</div>
+          <div class="label">days remaining</div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon primary">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-accessible">0</h3>
+            <p>Accessible Content</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon success">
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-watched">0</h3>
+            <p>Content Watched</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon info">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-member-since">-</h3>
+            <p>Member Since</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Access -->
+      <div class="quick-access">
+        <h3 class="mb-2">Quick Access</h3>
+        <div class="quick-access-grid">
+          <div class="quick-access-item" onclick="window.location.href='content.html?type=article'">
+            <div class="quick-access-icon"><i class="fas fa-newspaper"></i></div>
+            <div class="quick-access-title">Articles</div>
+            <div class="quick-access-desc">Read premium articles</div>
+          </div>
+          <div class="quick-access-item" onclick="window.location.href='content.html?type=video'">
+            <div class="quick-access-icon"><i class="fas fa-video"></i></div>
+            <div class="quick-access-title">Videos</div>
+            <div class="quick-access-desc">Watch video content</div>
+          </div>
+          <div class="quick-access-item" onclick="window.location.href='content.html?type=download'">
+            <div class="quick-access-icon"><i class="fas fa-download"></i></div>
+            <div class="quick-access-title">Downloads</div>
+            <div class="quick-access-desc">Get premium resources</div>
+          </div>
+          <div class="quick-access-item" onclick="window.location.href='plans.html'">
+            <div class="quick-access-icon"><i class="fas fa-arrow-up"></i></div>
+            <div class="quick-access-title">Upgrade</div>
+            <div class="quick-access-desc">Unlock more content</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card mt-3">
+        <div class="card-header">
+          <h4 class="card-title">Recent Activity</h4>
+        </div>
+        <div class="activity-list" id="activity-list">
+          <div class="empty-state">
+            <p>No recent activity</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Profile Settings</h3>
+        <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="profile-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="profile-name" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="profile-email" class="form-control">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeProfileModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+

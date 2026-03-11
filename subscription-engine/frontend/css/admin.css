@@ -1,0 +1,564 @@
+/**
+ * Admin Dashboard Stylesheet
+ * Admin Panel Specific Styles
+ */
+
+/* Admin Stats Overview */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-stat-card {
+  background: var(--background-card);
+  border-radius: var(--border-radius-lg);
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: var(--transition);
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.admin-stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.admin-stat-icon.users {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.admin-stat-icon.subscriptions {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.admin-stat-icon.revenue {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+.admin-stat-icon.content {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+}
+
+.admin-stat-info h3 {
+  font-size: 1.75rem;
+  margin-bottom: 5px;
+}
+
+.admin-stat-info p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.admin-stat-info .trend {
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
+
+.admin-stat-info .trend.up {
+  color: var(--success-color);
+}
+
+.admin-stat-info .trend.down {
+  color: var(--error-color);
+}
+
+/* Charts Section */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.chart-card {
+  background: var(--background-card);
+  border-radius: var(--border-radius-lg);
+  padding: 25px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.chart-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.chart-period {
+  padding: 6px 12px;
+  background: var(--background-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chart-period.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+.chart-container {
+  height: 250px;
+  position: relative;
+}
+
+/* Simple Chart Bars */
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 200px;
+  padding-top: 20px;
+}
+
+.chart-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-bar-fill {
+  width: 40px;
+  background: linear-gradient(to top, var(--primary-color), #ff6b6b);
+  border-radius: 4px 4px 0 0;
+  transition: var(--transition);
+}
+
+.chart-bar:hover .chart-bar-fill {
+  opacity: 0.8;
+}
+
+.chart-bar-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.chart-bar-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Revenue Breakdown */
+.revenue-breakdown {
+  margin-top: 20px;
+}
+
+.revenue-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.revenue-item:last-child {
+  border-bottom: none;
+}
+
+.revenue-plan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.revenue-plan-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.revenue-plan-name {
+  font-weight: 500;
+}
+
+.revenue-amount {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* User Table */
+.user-table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.user-table-actions button {
+  padding: 6px 12px;
+  background: var(--background-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.user-table-actions button:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+.user-table-actions button.danger:hover {
+  background: var(--error-color);
+  border-color: var(--error-color);
+}
+
+/* Subscription Distribution */
+.distribution-list {
+  margin-top: 20px;
+}
+
+.distribution-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.distribution-item:last-child {
+  border-bottom: none;
+}
+
+.distribution-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.distribution-icon.free {
+  background: rgba(70, 211, 105, 0.2);
+  color: var(--success-color);
+}
+
+.distribution-icon.basic {
+  background: rgba(0, 128, 255, 0.2);
+  color: var(--info-color);
+}
+
+.distribution-icon.premium {
+  background: rgba(229, 9, 20, 0.2);
+  color: var(--primary-color);
+}
+
+.distribution-info {
+  flex: 1;
+}
+
+.distribution-name {
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.distribution-count {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.distribution-percentage {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Top Content */
+.top-content-list {
+  margin-top: 20px;
+}
+
+.top-content-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.top-content-item:last-child {
+  border-bottom: none;
+}
+
+.top-content-rank {
+  width: 30px;
+  height: 30px;
+  background: var(--background-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.top-content-rank.gold {
+  background: linear-gradient(135deg, #ffd700, #ffb700);
+  color: #000;
+}
+
+.top-content-rank.silver {
+  background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
+  color: #000;
+}
+
+.top-content-rank.bronze {
+  background: linear-gradient(135deg, #cd7f32, #b06020);
+  color: #fff;
+}
+
+.top-content-info {
+  flex: 1;
+}
+
+.top-content-title {
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.top-content-type {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.top-content-views {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Admin Tabs */
+.admin-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0;
+}
+
+.admin-tab {
+  padding: 15px 25px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.admin-tab:hover {
+  color: var(--text-primary);
+}
+
+.admin-tab.active {
+  color: var(--primary-color);
+}
+
+.admin-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary-color);
+}
+
+.admin-tab .badge {
+  margin-left: 8px;
+}
+
+/* Content Management */
+.content-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.content-actions button {
+  padding: 6px 12px;
+  background: var(--background-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.content-actions button:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+.content-actions button.delete:hover {
+  background: var(--error-color);
+  border-color: var(--error-color);
+}
+
+/* Analytics Cards */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.analytics-card {
+  background: var(--background-card);
+  border-radius: var(--border-radius-lg);
+  padding: 25px;
+}
+
+.analytics-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.analytics-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Access Denied List */
+.denied-content-list {
+  margin-top: 20px;
+}
+
+.denied-content-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: rgba(229, 9, 20, 0.1);
+  border-radius: var(--border-radius);
+  margin-bottom: 10px;
+}
+
+.denied-content-info h4 {
+  font-size: 0.875rem;
+  margin-bottom: 3px;
+}
+
+.denied-content-tier {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.denied-count {
+  background: var(--error-color);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Admin Quick Actions */
+.admin-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.admin-quick-action {
+  background: var(--background-card);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.admin-quick-action:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.admin-quick-action-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: var(--border-radius);
+  background: rgba(229, 9, 20, 0.2);
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.admin-quick-action-info h4 {
+  font-size: 0.875rem;
+  margin-bottom: 3px;
+}
+
+.admin-quick-action-info p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* Responsive Admin */
+@media (max-width: 992px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  
+  .admin-tab {
+    padding: 12px 15px;
+    white-space: nowrap;
+  }
+}
+
